@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>JustRun - 地铁跑酷</title>
+    <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 登录界面 -->
+        <div id="login-screen" class="screen">
+            <h1 class="title">JustRun</h1>
+            <p class="subtitle">地铁跑酷 极简版</p>
+            <div class="login-form">
+                <input type="text" id="username-input" placeholder="输入用户名" maxlength="20" autocomplete="off">
+                <button id="login-btn">进入游戏</button>
+                <p id="login-error" class="error-msg"></p>
+            </div>
+            <div id="login-rank" class="rank-preview"></div>
+        </div>
+
+        <!-- 游戏界面 -->
+        <div id="game-screen" class="screen" style="display:none">
+            <canvas id="game-canvas"></canvas>
+            <div id="hud">
+                <span id="hud-name"></span>
+                <span id="hud-score">0</span>
+                <span id="hud-time">0s</span>
+            </div>
+        </div>
+
+        <!-- 结算界面 -->
+        <div id="over-screen" class="screen" style="display:none">
+            <h2>游戏结束</h2>
+            <div class="result-box">
+                <p>得分: <span id="result-score">0</span></p>
+                <p>时长: <span id="result-time">0</span>s</p>
+            </div>
+            <button id="retry-btn">再来一局</button>
+            <div id="over-rank" class="rank-preview"></div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/obstacle.js"></script>
+    <script src="js/coin.js"></script>
+    <script src="js/track.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

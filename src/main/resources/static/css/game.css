@@ -1,0 +1,191 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1a1a2e;
+    color: #eee;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* === 登录界面 === */
+.title {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #f5c518;
+    text-shadow: 0 0 30px rgba(245, 197, 24, 0.4);
+    letter-spacing: 4px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #888;
+    margin-bottom: 2rem;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+
+#username-input {
+    width: 260px;
+    padding: 14px 20px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    background: #16213e;
+    color: #eee;
+    font-size: 1.1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+#username-input:focus {
+    border-color: #f5c518;
+}
+
+button {
+    padding: 12px 36px;
+    border: none;
+    border-radius: 8px;
+    background: #f5c518;
+    color: #1a1a2e;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+button:hover {
+    background: #ffd644;
+}
+
+.error-msg {
+    color: #ff6b6b;
+    font-size: 0.85rem;
+    min-height: 1.2em;
+}
+
+/* === 排行榜预览 === */
+.rank-preview {
+    margin-top: 2rem;
+    width: 320px;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.rank-preview h3 {
+    font-size: 1rem;
+    color: #aaa;
+    margin-bottom: 8px;
+}
+
+.rank-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 12px;
+    border-bottom: 1px solid #222;
+    font-size: 0.9rem;
+}
+
+.rank-row .rank-pos {
+    color: #f5c518;
+    width: 30px;
+    font-weight: 700;
+}
+
+.rank-row .rank-name {
+    flex: 1;
+}
+
+.rank-row .rank-score {
+    color: #aaa;
+}
+
+/* === 游戏界面 === */
+#game-screen {
+    position: relative;
+    background: #000;
+}
+
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    font-weight: 700;
+    pointer-events: none;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+}
+
+#hud-name { color: #f5c518; }
+#hud-score { color: #fff; }
+#hud-time { color: #aaa; }
+
+/* === 结算界面 === */
+#over-screen h2 {
+    font-size: 2.5rem;
+    color: #ff6b6b;
+    margin-bottom: 1.5rem;
+}
+
+.result-box {
+    text-align: center;
+    font-size: 1.4rem;
+    margin-bottom: 2rem;
+    line-height: 2;
+}
+
+.result-box span {
+    color: #f5c518;
+    font-weight: 700;
+}
+
+/* === 移动端适配 === */
+@media (max-width: 600px) {
+    .title { font-size: 2.5rem; }
+    .subtitle { font-size: 1rem; }
+    #username-input { width: 220px; font-size: 1rem; }
+    .rank-preview { width: 90vw; }
+}
